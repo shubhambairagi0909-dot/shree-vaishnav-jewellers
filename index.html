@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24170d"><title>Shree Vaishnav Jeweller's</title>
+<style>
+:root{--ink:#28190f;--gold:#b58a3b;--gold2:#e8d2a0;--cream:#fbf7ef;--muted:#786b5d;--line:#eadfce}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{background:#24170d;color:#fff;padding:15px 16px;position:sticky;top:0;z-index:4}
+.top{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:20px;font-weight:bold;letter-spacing:.5px}.brand small{display:block;color:#e7cc91;font:10px Arial;letter-spacing:3px;margin-top:3px}
+button{border:0;border-radius:5px;padding:10px 13px;background:var(--gold);color:#fff;font-weight:bold;cursor:pointer;font-family:Arial}
+.dark{background:#4b3826}.outline{background:transparent;border:1px solid #d7bd85;color:#f6e8c9}
+main{max-width:1120px;margin:auto;padding:16px 13px 40px}
+.hero{background:linear-gradient(120deg,#302013,#624323);color:#fff;border-radius:9px;padding:26px 20px;margin:5px 0 20px}
+.hero .eyebrow{color:#e7cc91;letter-spacing:3px;font:11px Arial;text-transform:uppercase}
+.hero h1{font-size:clamp(27px,6vw,44px);margin:10px 0}.hero p{font:14px Arial;color:#f1e5d2;line-height:1.5}
+.search{display:flex;gap:8px;margin:15px 0}.search input{flex:1;min-width:0;padding:12px;border:1px solid var(--line);border-radius:5px;background:white}
+h2{font-size:21px;margin:22px 0 12px}.cats{display:flex;gap:8px;overflow:auto;padding-bottom:6px}.cat{white-space:nowrap;background:#fff;color:#4b3826;border:1px solid var(--line)}.cat.active{background:#4b3826;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.photo{height:155px;background:#f1eadf;display:grid;place-items:center}.photo img{width:100%;height:100%;object-fit:cover}.info{padding:10px}.name{font-size:15px;font-weight:bold}.meta{font:11px Arial;color:var(--muted);margin:5px 0}.price{font:bold 16px Arial;color:#7a531b}.actions{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:9px}
+.small{font-size:11px;padding:8px 10px}.panel{background:#fff;border:1px solid var(--line);border-radius:7px;padding:14px;margin:14px 0}.hidden{display:none!important}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:9px}.form input,.form select{padding:11px;border:1px solid var(--line);border-radius:5px;width:100%}.wide{grid-column:1/-1}
+.item{padding:10px 0;border-bottom:1px solid var(--line);font:13px Arial}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{font:12px Arial;color:var(--muted)}
+.notice{background:#fff6e5;border:1px solid #ead5a9;padding:10px;border-radius:5px;font:12px Arial;color:#6d4b19;margin:10px 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.photo{height:210px}.hero{padding:38px}.form{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<header><div class="top"><div class="brand">SHREE VAISHNAV JEWELLER'S<small>TRUST • TRADITION • ELEGANCE</small></div><div><button class="outline" onclick="cartPage()">Cart <span id="count">0</span></button> <button onclick="adminPage()">Admin</button></div></div></header>
+<main>
+<section id="shop">
+<div class="hero"><div class="eyebrow">A timeless collection</div><h1>Jewellery that tells your story.</h1><p>Explore elegant gold, silver and traditional jewellery collections.</p><button onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Explore collection</button></div>
+<div class="search"><input id="q" placeholder="Search chains, rings, earrings..." oninput="render()"><button onclick="cartPage()">View Cart</button></div>
+<h2>Shop by collection</h2><div class="cats" id="cats"></div><div class="row"><h2 id="catalogue">Featured designs</h2><span class="muted" id="total"></span></div><div class="grid" id="products"></div>
+</section>
+<section id="cart" class="hidden"><div class="row"><h2>Your shopping bag</h2><button class="dark" onclick="shopPage()">Continue shopping</button></div><div class="panel" id="cartlist"></div><div class="panel"><div class="row"><b>Estimated total</b><b id="sum">₹0</b></div><h2>Delivery details</h2><div class="form"><input id="customer" placeholder="Full name"><input id="phone" placeholder="10-digit mobile" inputmode="numeric"><input id="address" class="wide" placeholder="Full delivery address"><select id="payment" class="wide"><option>Cash on Delivery</option><option>Online payment (not connected)</option></select></div><div class="notice">This is a preview checkout only. Do not enter real customer details. Online payment and courier booking are not connected yet.</div><button style="width:100%" onclick="order()">Place demo order</button></div></section>
+<section id="admin" class="hidden"><div class="row"><h2>Store Admin</h2><button class="dark" onclick="shopPage()">Back to store</button></div><div class="notice">Demo admin only: no secure login or cloud database yet. Use sample data only.</div><div class="panel"><h2>Add jewellery product</h2><div class="form"><input id="pname" placeholder="Product name"><select id="pcat"><option>Gold</option><option>Silver</option><option>Diamond</option><option>Artificial</option><option>Bridal</option><option>Rings</option><option>Chains</option><option>Earrings</option><option>Bracelets</option></select><input id="pprice" type="number" placeholder="Price (₹), 0 if quote only"><input id="pweight" placeholder="Weight / details"><input id="pstock" type="number" placeholder="Stock quantity"><button onclick="add()">Add product</button></div></div><div class="panel"><h2>Products</h2><div id="adminproducts"></div></div><div class="panel"><h2>Demo orders</h2><div id="orders"></div></div></section>
+<p class="muted" style="text-align:center;margin-top:28px">© Shree Vaishnav Jeweller's • Product photos supplied by the store or marked sample.</p>
+</main>
+<script>
+const userImages=[
+["Silver Braided Chain","Silver","images/silver-chain.png","Price on request","Silver chain"],
+["Engraved Silver Ring","Silver","images/silver-ring.png","Price on request","Engraved ring"],
+["Designer Silver Bracelet","Silver","images/silver-bracelet.png","Price on request","Silver bracelet"],
+["Gold Designer Chain","Gold","images/gold-chain-1.png","Price on request","Gold chain"],
+["Gold Pattern Chain","Gold","images/gold-chain-2.png","Price on request","Gold chain"],
+["Traditional Earrings","Bridal","images/traditional-earrings.png","Price on request","Traditional earrings"]
+];
+const sampleImages=[
+["Traditional Gold Jewellery Set","Gold","https://sushilkumarandsonssaraf.com/img/ari/gold_jewellery.png","Sample image • reference only","Gold set"],
+["Royal Cascade Necklace Set","Gold","https://www.padmeya.com/cdn/shop/files/RoyalCascadeGoldSet_1.webp?v=1773385926&width=533","Sample image • reference only","Necklace set"],
+["Silver Twisted Bracelet","Silver","https://www.albertm.it/cdn/shop/files/WSOX00496.S_7.webp?crop=center&height=2048&v=1761907609&width=2048","Sample image • reference only","Silver bracelet"],
+["Traditional Bridal Set","Bridal","https://www.carsialtin.com/i/l/000/0003859_22-ayar-hint-isi-tul-tasarim-altin-taki-seti.jpeg","Sample image • reference only","Bridal set"]
+];
+let products=JSON.parse(localStorage.getItem("svj_products")||"null");
+if(!products) products=[...userImages.map((x,i)=>({id:i+1,name:x[0],cat:x[1],img:x[2],price:0,detail:x[4],stock:1,own:true})),...sampleImages.map((x,i)=>({id:100+i,name:x[0],cat:x[1],img:x[2],price:0,detail:x[4],stock:0,own:false}))];
+let cart=JSON.parse(localStorage.getItem("svj_cart")||"{}"),orders=JSON.parse(localStorage.getItem("svj_orders")||"[]"),category="All";
+const save=()=>{localStorage.setItem("svj_products",JSON.stringify(products));localStorage.setItem("svj_cart",JSON.stringify(cart));localStorage.setItem("svj_orders",JSON.stringify(orders))};
+const ru=n=>"₹"+Number(n).toLocaleString("en-IN");
+function page(id){["shop","cart","admin"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function shopPage(){page("shop");render()}function cartPage(){page("cart");renderCart()}function adminPage(){page("admin");renderAdmin()}
+function render(){let cats=["All",...new Set(products.map(p=>p.cat))];document.getElementById("cats").innerHTML=cats.map(c=>`<button class="cat ${c===category?'active':''}" onclick="category='${c}';render()">${c}</button>`).join("");let q=document.getElementById("q").value.toLowerCase();let list=products.filter(p=>(category==="All"||p.cat===category)&&p.name.toLowerCase().includes(q));document.getElementById("total").textContent=list.length+" designs";document.getElementById("products").innerHTML=list.map(p=>`<article class="card"><div class="photo"><img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.parentNode.textContent='Jewellery image'"></div><div class="info"><div class="name">${esc(p.name)}</div><div class="meta">${esc(p.cat)} · ${esc(p.detail||"Jewellery")}</div><div class="price">${p.price>0?ru(p.price):"Price on request"}</div><div class="actions"><span class="muted">${p.own?"Store photo":"Sample design"}</span><button class="small" onclick="addCart(${p.id})">Enquire / Add</button></div></div></article>`).join("");document.getElementById("count").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function addCart(id){cart[id]=(cart[id]||0)+1;save();render();alert("Added to enquiry cart")}
+function renderCart(){let ids=Object.keys(cart),sum=0;document.getElementById("cartlist").innerHTML=ids.length?ids.map(id=>{let p=products.find(x=>x.id==id);return `<div class="item row"><span>${esc(p.name)} × ${cart[id]}<div class="muted">${p.price?ru(p.price):"Price on request"}</div></span><button class="small dark" onclick="del(${id})">Remove</button></div>`}).join(""):"Your bag is empty.";document.getElementById("sum").textContent="Final price confirmed by store";document.getElementById("count").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function del(id){delete cart[id];save();renderCart()}
+function order(){if(!Object.keys(cart).length)return alert("Add jewellery first");let n=document.getElementById("customer").value.trim(),ph=document.getElementById("phone").value.trim(),ad=document.getElementById("address").value.trim();if(!n||!ph||!ad)return alert("Fill delivery details");orders.unshift({id:"SVJ"+Date.now().toString().slice(-6),name:n,phone:ph,address:ad,items:Object.keys(cart).map(id=>products.find(p=>p.id==id).name+" × "+cart[id]),status:"New"});cart={};save();alert("Demo enquiry/order saved on this device only");adminPage()}
+function add(){let n=document.getElementById("pname").value.trim(),c=document.getElementById("pcat").value,price=Number(document.getElementById("pprice").value||0),detail=document.getElementById("pweight").value,stock=Number(document.getElementById("pstock").value||0);if(!n)return alert("Enter product name");products.unshift({id:Date.now(),name:n,cat:c,price,detail,img:"",stock,own:true});save();renderAdmin();alert("Product added. For real launch, add its photo through the connected database version.")}
+function renderAdmin(){document.getElementById("adminproducts").innerHTML=products.map(p=>`<div class="item row"><span>${esc(p.name)} <span class="muted">(${esc(p.cat)})</span></span><button class="small dark" onclick="removeP(${p.id})">Delete</button></div>`).join("");document.getElementById("orders").innerHTML=orders.length?orders.map(o=>`<div class="item"><b>${o.id}</b> — ${esc(o.name)}<div class="muted">${esc(o.phone)} · ${esc(o.address)}</div><div>${o.items.map(esc).join(", ")}</div><b>Status: ${o.status}</b></div>`).join(""):"No demo orders yet"}
+function removeP(id){products=products.filter(p=>p.id!==id);save();renderAdmin()}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+render();
+</script></body></html>
